@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "kairluo",
+  "version": "1.0.0",
+  "description": "Kairluo context injection for Capy agent threads.",
+  "extensions": {
+    "ai.capy": {
+      "displayName": "Kairluo",
+      "hooks": "./hooks.js"
+    }
+  }
+}
