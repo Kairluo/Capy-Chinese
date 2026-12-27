@@ -15,7 +15,7 @@
   - [Capy 更新之后](#capy-更新之后)
 - [常见问题](#常见问题)
 - [汉化范围](#汉化范围)
-- [ZERO 扩展](#zero-扩展)
+- [Kairluo 扩展](#kairluo-扩展)
 - [实现原理](#实现原理)
 - [修改或补充翻译](#修改或补充翻译)
 
@@ -103,7 +103,7 @@ Capy-Chinese-main\
 
 ### Capy 更新之后
 
-**不需要做任何事。** 一键汉化时会同时开启「自动守护」：一个开机自启、在后台隐藏运行的小程序。Capy 更新后，它会自动把汉化和 ZERO 按钮装回去：
+**不需要做任何事。** 一键汉化时会同时开启「自动守护」：一个开机自启、在后台隐藏运行的小程序。Capy 更新后，它会自动把汉化和 Kairluo 按钮装回去：
 
 - 正常情况下，守护会在新版 Capy 启动前补好，打开就是中文；
 - 如果 Capy 更新后抢先启动了，守护会自动帮它重启一次。你可能会看到 Capy 窗口闪一下，之后就是中文了。
@@ -193,7 +193,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File files\capy-zh.ps1 -Mode unin
 - 窗口顶部的系统原生菜单、托盘菜单（它们由 Electron 主进程生成，不在网页界面里）
 - 没收进词典的文字（主要是开发者报错信息）
 
-## ZERO 扩展
+## Kairluo 扩展
 
 汉化补丁还会在输入框旁边加两个按钮，始终跟着输入框走：
 
@@ -203,7 +203,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File files\capy-zh.ps1 -Mode unin
 | 按钮 | 作用 |
 | --- | --- |
 | ⚙ 设置按钮 | 打开设置弹窗。左侧三个标签：Tab 1、Tab 2（内容暂时留空）和「关于」（版本、开发者、GitHub 仓库、问题反馈、开源协议） |
-| ⚡ ZERO 开关 | 点击切换开 / 关。开启时显示 **ZERO-0**，用主题的 Accent 色高亮，并播放激活动画；关闭时显示 **已关闭** |
+| ⚡ Kairluo 开关 | 点击切换开 / 关。开启时显示 **Kairluo**，用主题的 Accent 色高亮，并播放激活动画；关闭时显示 **已关闭** |
 
 - **颜色跟随主题**：两个按钮和设置弹窗的颜色全部来自 Capy 自己的主题变量。在 **设置 → 外观 → 主题 → 颜色** 里改了 Accent，或者切换深色 / 浅色，按钮会自动跟着变。
 - **激活动画**：开启时流光从按钮上扫过，光晕向外扩散，闪电图标弹跳一下并迸出火花，文字带模糊效果向上滚动切换，按钮宽度平滑过渡。开启后文字上会有一道缓慢流动的微光。系统开启「减少动态效果」时，这些动画会自动关闭。
@@ -291,18 +291,18 @@ Capy\
 5. 如果补丁时发现 Capy 已经在运行，而且是 2 分钟内刚启动的（说明是更新后自动重启的，读到的是没打补丁的入口），就自动重启它一次。运行了很久的 Capy 不会被打扰。
 6. 更新过程中 `_shell.html` 会短暂消失，守护不会因此丢掉目标；连续消失超过 60 秒（Capy 被卸载或换了位置）才重新查找。
 
-翻译和 ZERO 按钮本身不需要跟着 Capy 版本改：翻译按界面原文整句匹配，按钮靠 Capy 源码里的组件名（`data-track-owner`）定位，都不依赖每次构建都会变的文件名和变量名。
+翻译和 Kairluo 按钮本身不需要跟着 Capy 版本改：翻译按界面原文整句匹配，按钮靠 Capy 源码里的组件名（`data-track-owner`）定位，都不依赖每次构建都会变的文件名和变量名。
 
 ### 5. 词典是怎么来的
 
 1. 在 Capy 的路由表（`index-*.js`）里找到 `/settings/*` 各个页面对应的 chunk 文件。
-2. 用 `tools/extract.js`、`tools/extract2.js` 从这些 chunk 以及主入口、侧边栏中，按 `children:` / `label:` / `title:` / `description:` / `placeholder:` / `aria-label:` 等 JSX 属性提取英文字符串。
+2. 从这些 chunk 以及主入口、侧边栏中，按 `children:` / `label:` / `title:` / `description:` / `placeholder:` / `aria-label:` 等 JSX 属性提取英文字符串。
 3. 按统一术语表翻译（例如 Thread → 会话、Captain → 队长、Passkey → 通行密钥），过滤掉产品名、技术名词和开发者报错信息，保留原文。
-4. 用 `tools/build.js` 把词典 `src/zh-CN.json` 嵌入运行时模板 `src/runtime.js`，再拼接 `src/zero.js`，生成 `files/capy-zh-cn.js`。
+4. 把词典 `src/zh-CN.json` 嵌入运行时模板 `src/runtime.js`，再拼接 `src/kairluo.js`，合成 `files/capy-zh-cn.js`。
 
-### 6. ZERO 扩展是怎么实现的（`src/zero.js`）
+### 6. Kairluo 扩展是怎么实现的（`src/kairluo.js`）
 
-和翻译一样，ZERO 扩展也是在运行时往页面里加元素，不修改 Capy 的代码。
+和翻译一样，Kairluo 扩展也是在运行时往页面里加元素，不修改 Capy 的代码。
 
 **挂在哪里**
 
@@ -315,11 +315,11 @@ Capy 的按钮带有它自己的 `data-track-owner` 属性，脚本用它们来�
 
 新建会话页：按钮组插在机器按钮后面。
 
-会话页：输入框下方的工具行只有 30px 高，放不下。所以从机器按钮往上找到同一个输入框（`[data-slot=composer]`，外面有 `[data-chat-composer]` 包裹时以包裹层为准），在它前面插一个居中容器 `.cz-above`，按钮组放在容器里：
+会话页：输入框下方的工具行只有 30px 高，放不下。所以从机器按钮往上找到同一个输入框（`[data-slot=composer]`，外面有 `[data-chat-composer]` 包裹时以包裹层为准），在它前面插一个居中容器 `.kl-above`，按钮组放在容器里：
 
 - 容器是 flex 居中，上方留 8px、下方留 10px 空白；两个按钮之间间隔 8px。
 - 这一块在消息区上方，聊天内容可能从下面滚过，所以按钮用不透明的 `--panel` 面板底色，开启态是 Accent 和面板色的混合，仍然跟随主题。
-- 找不到输入框时，退回到工具行右侧分组的最前面（`cz-rail` 样式：无边框、右侧细分隔线）。
+- 找不到输入框时，退回到工具行右侧分组的最前面（`kl-rail` 样式：无边框、右侧细分隔线）。
 - 切回新建会话页后，留在会话页的空容器会被清理掉。
 - 脚本给自己创建的按钮组打了内部标记。万一页面上出现没有事件监听的副本，会删掉重建，不会留下点不动的按钮。
 
@@ -347,47 +347,35 @@ Capy 的主题颜色都是挂在 `<html>` 上的 CSS 变量。读取 Capy 外观
 
 - **文字切换**：新文字从下方带模糊滑入，旧文字改成绝对定位、向上滑出后隐藏。关闭时方向反过来。
 - **防止叠字**：连续快速点击时，上一段文字可能还在播放滑入动画。切换前会先删掉更早残留的旧文字，并去掉当前文字的滑入 class 再让它滑出。CSS 里滑出规则的优先级也比滑入高，保证同一时间只有一段文字清晰可见。
-- **宽度过渡**：「已关闭」和「ZERO-0」宽度不同。切换前锁定旧宽度，换完文字测出新宽度，再用 CSS transition 过渡过去。
+- **宽度过渡**：「已关闭」和「Kairluo」宽度不同。切换前锁定旧宽度，换完文字测出新宽度，再用 CSS transition 过渡过去。
 - **激活特效**：流光是一条斜向渐变，从左扫到右；光晕是 `box-shadow` 的扩散动画；火花是 8 个小圆点，用 CSS 变量指定各自的飞行方向，播完自动删除。
 
 **状态**
 
-开关状态存在 `localStorage` 的 `capy-zero:enabled`。切换时会派发 `capy-zero:change` 事件，也可以通过 `window.__capyZero.enabled` 读写，方便以后接入具体功能。
+开关状态存在 `localStorage` 的 `capy-kairluo:enabled`。切换时会派发 `capy-kairluo:change` 事件，也可以通过 `window.__capyKairluo.enabled` 读写，方便以后接入具体功能。
 
 ## 目录结构
 
 ```
 ├─ 一键汉化.bat          安装汉化
 ├─ 取消汉化.bat          卸载汉化
-├─ VERSION               补丁版本号（构建时写进「关于」页）
+├─ VERSION               补丁版本号（显示在「关于」页）
 ├─ files\
-│  ├─ capy-zh.ps1        安装/卸载逻辑
-│  └─ capy-zh-cn.js      翻译脚本 + ZERO 扩展（构建产物，可直接使用）
-├─ src\
-│  ├─ runtime.js         翻译运行时模板
-│  ├─ zh-CN.json         英文 → 中文词典
-│  └─ zero.js            ZERO 扩展（设置按钮、开关、设置弹窗）
-└─ tools\
-   ├─ extract.js         从 Capy 界面代码提取英文字符串
-   ├─ extract2.js        第二轮提取（补漏）
-   └─ build.js           生成 files/capy-zh-cn.js
+│  ├─ capy-zh.ps1        安装/卸载/自动守护逻辑
+│  └─ capy-zh-cn.js      翻译脚本 + Kairluo 扩展（实际装进 Capy 的文件）
+└─ src\                  源码（files\capy-zh-cn.js 由这几个文件合成）
+   ├─ runtime.js         翻译运行时模板
+   ├─ zh-CN.json         英文 → 中文词典
+   └─ kairluo.js         Kairluo 扩展（设置按钮、开关、设置弹窗）
 ```
 
 ## 修改或补充翻译
 
-1. 编辑 `src/zh-CN.json`，键是界面上显示的英文原文（完整一句），值是中文。
-2. 运行 `node tools/build.js` 重新生成 `files/capy-zh-cn.js`。发布新版本时，先改根目录的 `VERSION`（格式如 `1.1.0`），构建后「关于」页会显示新版本号。
-3. 双击 `一键汉化.bat`，新的翻译脚本会被复制到 Capy 目录，Capy 重启后生效。
+1. 用记事本或任意编辑器打开 `files\capy-zh-cn.js`，开头的 `DICT` 就是词典：左边是界面上显示的英文原文（完整一句），右边是中文。
+2. 修改或添加词条，例如 `"New thread": "新建会话",`，保存。
+3. 双击 `一键汉化.bat`，新的翻译会被复制到 Capy 目录（自动守护用的那份也会一起更新），Capy 重启后生效。
 
-找漏翻的字符串：
-
-```bat
-node tools/extract2.js "%LOCALAPPDATA%\Programs\Capy\resources\renderer\assets" index-xxxx.js settings-xxxx.js
-```
-
-输出的是词典里还没有的英文字符串。
-
-欢迎提交 PR 改进翻译。
+觉得哪里翻译得不好，或者发现漏翻的英文，欢迎[提 Issue](https://github.com/Kairluo/Capy-Chinese/issues) 告诉我们是哪个页面的哪句话，也欢迎直接提交 PR。
 
 ## 已测试版本
 

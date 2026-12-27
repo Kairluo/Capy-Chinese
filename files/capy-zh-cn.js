@@ -1378,19 +1378,19 @@
   else document.addEventListener("DOMContentLoaded", start);
 })();
 
-/* ZERO 扩展 —— 在输入框旁边追加（新建会话页：项目/机器那一行后面；会话页：输入框上方居中）：
+/* Kairluo 扩展 —— 在输入框旁边追加（新建会话页：项目/机器那一行后面；会话页：输入框上方居中）：
  *   1. 设置按钮（齿轮图标）：点击打开设置弹窗，左侧三个 Tab（Tab 1、Tab 2 暂时留空，第三个是「关于」）
- *   2. ZERO 开关：开启显示「ZERO-0」（Accent 主题色 + 激活动画），关闭显示「已关闭」
+ *   2. Kairluo 开关：开启显示「Kairluo」（Accent 主题色 + 激活动画），关闭显示「已关闭」
  * 所有颜色、圆角、阴影都引用 Capy 自己的 CSS 变量（--primary 就是 外观 → 主题 → 颜色 → Accent），
  * 切换主题或修改 Accent 后会自动跟随，不写死任何颜色。
  */
 (function () {
   "use strict";
-  if (window.__capyZero) return;
+  if (window.__capyKairluo) return;
 
-  var STORE_KEY = "capy-zero:enabled";
-  var ROOT_ATTR = "data-capy-zero";
-  var LABEL_ON = "ZERO-0";
+  var STORE_KEY = "capy-kairluo:enabled";
+  var ROOT_ATTR = "data-capy-kairluo";
+  var LABEL_ON = "Kairluo";
   var LABEL_OFF = "已关闭";
   var TABS = ["Tab 1", "Tab 2", "关于"];
 
@@ -1399,12 +1399,12 @@
     name: "Capy-Chinese",
     version: "1.1.0",
     developer: "Kairluo",
-    developerUrl: "https://github.com/Kairluo",
-    repo: "github.com/Kairluo/Capy-Chinese",
-    repoUrl: "https://github.com/Kairluo/Capy-Chinese",
-    issuesUrl: "https://github.com/Kairluo/Capy-Chinese/issues",
+    developerUrl: "https://GitHub.com/Kairluo",
+    repo: "GitHub.com/Kairluo/Capy-Chinese",
+    repoUrl: "https://GitHub.com/Kairluo/Capy-Chinese",
+    issuesUrl: "https://GitHub.com/Kairluo/Capy-Chinese/issues",
     license: "MIT",
-    licenseUrl: "https://github.com/Kairluo/Capy-Chinese/blob/main/LICENSE"
+    licenseUrl: "https://GitHub.com/Kairluo/Capy-Chinese/blob/main/LICENSE"
   };
 
   // ---------- 状态 ----------
@@ -1418,13 +1418,13 @@
     if (next === enabled) return;
     enabled = next;
     try { localStorage.setItem(STORE_KEY, next ? "1" : "0"); } catch (e) { /* ignore */ }
-    var toggles = document.querySelectorAll(".cz-toggle");
+    var toggles = document.querySelectorAll(".kl-toggle");
     for (var i = 0; i < toggles.length; i++) renderToggle(toggles[i], true);
-    window.dispatchEvent(new CustomEvent("capy-zero:change", { detail: { enabled: enabled } }));
+    window.dispatchEvent(new CustomEvent("capy-kairluo:change", { detail: { enabled: enabled } }));
   }
 
   // 对外暴露，方便以后其他功能读取开关状态
-  window.__capyZero = {
+  window.__capyKairluo = {
     get enabled() { return enabled; },
     set enabled(v) { setEnabled(v); },
     openSettings: function () { openDialog(); }
@@ -1434,147 +1434,147 @@
   var ACCENT = "var(--primary, var(--color-primary))";
   var CSS = [
     // 容器
-    ".cz-group{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;font-family:var(--font-sans,inherit)}",
+    ".kl-group{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;font-family:var(--font-sans,inherit)}",
 
     // 通用按钮外观（对齐机器选择器：13px / 500 / muted-foreground-1）
-    ".cz-btn{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;",
+    ".kl-btn{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;",
     "height:var(--h-control-xs,24px);border-radius:var(--radius-button,6px);cursor:pointer;user-select:none;",
     "font-size:var(--text-xs,12px);font-weight:500;line-height:1;white-space:nowrap;",
     "color:var(--muted-foreground-1);border:0.5px solid transparent;",
     "transition:color var(--duration-fast,.15s) ease,background-color var(--duration-base,.2s) ease,border-color var(--duration-base,.2s) ease,box-shadow var(--duration-base,.2s) ease}",
-    ".cz-btn:focus-visible{outline:1.5px solid var(--ring," + ACCENT + ");outline-offset:1px}",
-    ".cz-btn svg{width:var(--icon-sm,14px);height:var(--icon-sm,14px);flex-shrink:0;pointer-events:none}",
+    ".kl-btn:focus-visible{outline:1.5px solid var(--ring," + ACCENT + ");outline-offset:1px}",
+    ".kl-btn svg{width:var(--icon-sm,14px);height:var(--icon-sm,14px);flex-shrink:0;pointer-events:none}",
 
     // 设置按钮
-    ".cz-gear{width:var(--h-control-xs,24px)}",
-    ".cz-gear:hover,.cz-gear[aria-expanded=true]{color:var(--fg);background:var(--secondary)}",
-    ".cz-gear svg{transition:transform var(--duration-slow,.3s) var(--ease-out-quint,ease)}",
-    ".cz-gear:hover svg{transform:rotate(45deg)}",
+    ".kl-gear{width:var(--h-control-xs,24px)}",
+    ".kl-gear:hover,.kl-gear[aria-expanded=true]{color:var(--fg);background:var(--secondary)}",
+    ".kl-gear svg{transition:transform var(--duration-slow,.3s) var(--ease-out-quint,ease)}",
+    ".kl-gear:hover svg{transform:rotate(45deg)}",
 
     // 开关按钮 —— 关闭态
-    ".cz-toggle{gap:5px;padding:0 9px 0 7px;border-color:var(--border-2);background:transparent;color:var(--muted-foreground-2);",
+    ".kl-toggle{gap:5px;padding:0 9px 0 7px;border-color:var(--border-2);background:transparent;color:var(--muted-foreground-2);",
     "transition:color var(--duration-base,.2s) ease,background-color var(--duration-slow,.3s) ease,border-color var(--duration-slow,.3s) ease,width .38s var(--ease-out-quint,ease)}",
-    ".cz-toggle:hover{color:var(--fg);background:var(--secondary)}",
-    ".cz-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}",
-    ".cz-bolt{color:var(--muted-foreground-3);transition:color var(--duration-base,.2s) ease}",
-    ".cz-label{position:relative;display:inline-grid;align-items:center;height:14px;overflow:hidden}",
-    ".cz-text{display:block;letter-spacing:.01em}",
+    ".kl-toggle:hover{color:var(--fg);background:var(--secondary)}",
+    ".kl-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}",
+    ".kl-bolt{color:var(--muted-foreground-3);transition:color var(--duration-base,.2s) ease}",
+    ".kl-label{position:relative;display:inline-grid;align-items:center;height:14px;overflow:hidden}",
+    ".kl-text{display:block;letter-spacing:.01em}",
 
     // 开关按钮 —— 开启态（Accent）
-    ".cz-toggle[aria-checked=true]{color:var(--primary-ink," + ACCENT + ");",
+    ".kl-toggle[aria-checked=true]{color:var(--primary-ink," + ACCENT + ");",
     "background:var(--primary-soft,color-mix(in oklch," + ACCENT + " 20%,transparent));",
     "border-color:color-mix(in oklch," + ACCENT + " 50%,transparent)}",
-    ".cz-toggle[aria-checked=true]:hover{background:var(--primary-soft-hover,color-mix(in oklch," + ACCENT + " 26%,transparent))}",
-    ".cz-toggle[aria-checked=true] .cz-bolt{color:" + ACCENT + ";filter:drop-shadow(0 0 3px color-mix(in oklch," + ACCENT + " 70%,transparent))}",
+    ".kl-toggle[aria-checked=true]:hover{background:var(--primary-soft-hover,color-mix(in oklch," + ACCENT + " 26%,transparent))}",
+    ".kl-toggle[aria-checked=true] .kl-bolt{color:" + ACCENT + ";filter:drop-shadow(0 0 3px color-mix(in oklch," + ACCENT + " 70%,transparent))}",
     // 开启后文字上一道缓慢流动的微光
-    ".cz-toggle[aria-checked=true] .cz-text:not(.cz-out){background:linear-gradient(100deg,currentColor 0%,currentColor 40%,",
+    ".kl-toggle[aria-checked=true] .kl-text:not(.kl-out){background:linear-gradient(100deg,currentColor 0%,currentColor 40%,",
     "color-mix(in oklch,var(--primary-text,#fff) 75%," + ACCENT + ") 50%,currentColor 60%,currentColor 100%);",
     "background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;",
-    "animation:cz-text-shimmer 3.2s ease-in-out infinite}",
+    "animation:kl-text-shimmer 3.2s ease-in-out infinite}",
 
     // 文字滚动切换
-    ".cz-text.cz-in{animation:cz-in-up .4s var(--ease-out-quint,ease)}",
-    ".cz-toggle[data-dir=down] .cz-text.cz-in{animation-name:cz-in-down}",
-    // 滑出规则优先级更高：即使同时带着 cz-in 也一定按滑出处理并最终隐藏
-    ".cz-toggle .cz-label .cz-text.cz-out{position:absolute;left:0;top:0;pointer-events:none;animation:cz-out-up .32s var(--ease-out-quint,ease) forwards}",
-    ".cz-toggle[data-dir=down] .cz-label .cz-text.cz-out{animation-name:cz-out-down}",
+    ".kl-text.kl-in{animation:kl-in-up .4s var(--ease-out-quint,ease)}",
+    ".kl-toggle[data-dir=down] .kl-text.kl-in{animation-name:kl-in-down}",
+    // 滑出规则优先级更高：即使同时带着 kl-in 也一定按滑出处理并最终隐藏
+    ".kl-toggle .kl-label .kl-text.kl-out{position:absolute;left:0;top:0;pointer-events:none;animation:kl-out-up .32s var(--ease-out-quint,ease) forwards}",
+    ".kl-toggle[data-dir=down] .kl-label .kl-text.kl-out{animation-name:kl-out-down}",
 
     // 激活动画：流光扫过 + 光晕扩散 + 闪电弹跳 + 火花
-    ".cz-shine{position:absolute;top:-20%;bottom:-20%;left:0;width:55%;opacity:0;",
+    ".kl-shine{position:absolute;top:-20%;bottom:-20%;left:0;width:55%;opacity:0;",
     "background:linear-gradient(100deg,transparent 0%,color-mix(in oklch,var(--primary-text,#fff) 65%,transparent) 50%,transparent 100%);",
     "transform:translateX(-120%) skewX(-18deg)}",
-    ".cz-burst .cz-shine{animation:cz-shine .75s var(--ease-out,ease-out) .05s}",
-    ".cz-burst{animation:cz-glow .7s var(--ease-out,ease-out)}",
-    ".cz-burst .cz-bolt{animation:cz-bolt .6s var(--ease-out-quint,ease)}",
-    ".cz-spark{position:absolute;width:3px;height:3px;border-radius:50%;pointer-events:none;background:" + ACCENT + ";",
-    "box-shadow:0 0 4px " + ACCENT + ";animation:cz-spark .65s var(--ease-out,ease-out) forwards}",
+    ".kl-burst .kl-shine{animation:kl-shine .75s var(--ease-out,ease-out) .05s}",
+    ".kl-burst{animation:kl-glow .7s var(--ease-out,ease-out)}",
+    ".kl-burst .kl-bolt{animation:kl-bolt .6s var(--ease-out-quint,ease)}",
+    ".kl-spark{position:absolute;width:3px;height:3px;border-radius:50%;pointer-events:none;background:" + ACCENT + ";",
+    "box-shadow:0 0 4px " + ACCENT + ";animation:kl-spark .65s var(--ease-out,ease-out) forwards}",
 
-    "@keyframes cz-out-up{to{transform:translateY(-115%);opacity:0;filter:blur(2px)}}",
-    "@keyframes cz-in-up{from{transform:translateY(115%);opacity:0;filter:blur(2px)}}",
-    "@keyframes cz-out-down{to{transform:translateY(115%);opacity:0;filter:blur(2px)}}",
-    "@keyframes cz-in-down{from{transform:translateY(-115%);opacity:0;filter:blur(2px)}}",
-    "@keyframes cz-shine{0%{opacity:1;transform:translateX(-120%) skewX(-18deg)}100%{opacity:1;transform:translateX(260%) skewX(-18deg)}}",
-    "@keyframes cz-glow{0%{box-shadow:0 0 0 0 color-mix(in oklch," + ACCENT + " 60%,transparent)}",
+    "@keyframes kl-out-up{to{transform:translateY(-115%);opacity:0;filter:blur(2px)}}",
+    "@keyframes kl-in-up{from{transform:translateY(115%);opacity:0;filter:blur(2px)}}",
+    "@keyframes kl-out-down{to{transform:translateY(115%);opacity:0;filter:blur(2px)}}",
+    "@keyframes kl-in-down{from{transform:translateY(-115%);opacity:0;filter:blur(2px)}}",
+    "@keyframes kl-shine{0%{opacity:1;transform:translateX(-120%) skewX(-18deg)}100%{opacity:1;transform:translateX(260%) skewX(-18deg)}}",
+    "@keyframes kl-glow{0%{box-shadow:0 0 0 0 color-mix(in oklch," + ACCENT + " 60%,transparent)}",
     "40%{box-shadow:0 0 14px 2px color-mix(in oklch," + ACCENT + " 45%,transparent)}100%{box-shadow:0 0 0 7px transparent}}",
-    "@keyframes cz-bolt{0%{transform:scale(1)}30%{transform:scale(1.5) rotate(-14deg)}60%{transform:scale(.88) rotate(7deg)}100%{transform:scale(1) rotate(0)}}",
-    "@keyframes cz-spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}",
-    "@keyframes cz-text-shimmer{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}",
+    "@keyframes kl-bolt{0%{transform:scale(1)}30%{transform:scale(1.5) rotate(-14deg)}60%{transform:scale(.88) rotate(7deg)}100%{transform:scale(1) rotate(0)}}",
+    "@keyframes kl-spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}",
+    "@keyframes kl-text-shimmer{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}",
 
     // 设置弹窗
-    ".cz-overlay{position:fixed;inset:0;z-index:var(--z-dialog,500);display:flex;align-items:center;justify-content:center;",
-    "background:var(--overlay,rgba(0,0,0,.5));animation:cz-fade var(--duration-base,.2s) ease;font-family:var(--font-sans,inherit)}",
-    ".cz-overlay.cz-closing{animation:cz-fade-out var(--duration-fast,.15s) ease forwards}",
-    ".cz-dialog{display:flex;flex-direction:column;width:min(720px,92vw);height:min(480px,80vh);overflow:hidden;",
+    ".kl-overlay{position:fixed;inset:0;z-index:var(--z-dialog,500);display:flex;align-items:center;justify-content:center;",
+    "background:var(--overlay,rgba(0,0,0,.5));animation:kl-fade var(--duration-base,.2s) ease;font-family:var(--font-sans,inherit)}",
+    ".kl-overlay.kl-closing{animation:kl-fade-out var(--duration-fast,.15s) ease forwards}",
+    ".kl-dialog{display:flex;flex-direction:column;width:min(720px,92vw);height:min(480px,80vh);overflow:hidden;",
     "background:var(--popover);color:var(--fg);border:0.5px solid var(--border-2);border-radius:var(--radius-panel,12px);",
-    "box-shadow:var(--sh-overlay);animation:cz-pop var(--duration-slow,.3s) var(--ease-out-quint,ease)}",
-    ".cz-overlay.cz-closing .cz-dialog{animation:cz-pop-out var(--duration-fast,.15s) ease forwards}",
-    ".cz-head{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 10px 0 16px;flex-shrink:0;",
+    "box-shadow:var(--sh-overlay);animation:kl-pop var(--duration-slow,.3s) var(--ease-out-quint,ease)}",
+    ".kl-overlay.kl-closing .kl-dialog{animation:kl-pop-out var(--duration-fast,.15s) ease forwards}",
+    ".kl-head{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 10px 0 16px;flex-shrink:0;",
     "border-bottom:0.5px solid var(--border-1)}",
-    ".cz-title{display:flex;align-items:center;gap:8px;font-size:var(--text-base,14px);font-weight:500}",
-    ".cz-title svg{width:var(--icon-sm,14px);height:var(--icon-sm,14px);color:var(--muted-foreground-2)}",
-    ".cz-close{width:var(--h-control-sm,28px);height:var(--h-control-sm,28px)}",
-    ".cz-close:hover{color:var(--fg);background:var(--secondary)}",
-    ".cz-body{display:flex;flex:1;min-height:0}",
-    ".cz-tabs{display:flex;flex-direction:column;gap:2px;width:180px;flex-shrink:0;padding:8px;border-right:0.5px solid var(--border-1)}",
-    ".cz-tab{justify-content:flex-start;width:100%;height:var(--h-control-sm,28px);padding:0 10px;font-size:var(--text-sm,13px);color:var(--muted-foreground-1)}",
-    ".cz-tab:hover{color:var(--fg);background:var(--secondary)}",
-    ".cz-tab[aria-selected=true]{color:var(--fg);background:var(--secondary-hover,var(--secondary))}",
-    ".cz-panel{flex:1;min-width:0;padding:16px;overflow:auto}",
+    ".kl-title{display:flex;align-items:center;gap:8px;font-size:var(--text-base,14px);font-weight:500}",
+    ".kl-title svg{width:var(--icon-sm,14px);height:var(--icon-sm,14px);color:var(--muted-foreground-2)}",
+    ".kl-close{width:var(--h-control-sm,28px);height:var(--h-control-sm,28px)}",
+    ".kl-close:hover{color:var(--fg);background:var(--secondary)}",
+    ".kl-body{display:flex;flex:1;min-height:0}",
+    ".kl-tabs{display:flex;flex-direction:column;gap:2px;width:180px;flex-shrink:0;padding:8px;border-right:0.5px solid var(--border-1)}",
+    ".kl-tab{justify-content:flex-start;width:100%;height:var(--h-control-sm,28px);padding:0 10px;font-size:var(--text-sm,13px);color:var(--muted-foreground-1)}",
+    ".kl-tab:hover{color:var(--fg);background:var(--secondary)}",
+    ".kl-tab[aria-selected=true]{color:var(--fg);background:var(--secondary-hover,var(--secondary))}",
+    ".kl-panel{flex:1;min-width:0;padding:16px;overflow:auto}",
 
     // 「关于」页
-    ".cz-about{display:flex;flex-direction:column;gap:16px;max-width:460px;padding:4px 4px 0}",
-    ".cz-about-head{display:flex;align-items:center;gap:12px}",
-    ".cz-about-logo{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:var(--radius-card,8px);",
+    ".kl-about{display:flex;flex-direction:column;gap:16px;max-width:460px;padding:4px 4px 0}",
+    ".kl-about-head{display:flex;align-items:center;gap:12px}",
+    ".kl-about-logo{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:var(--radius-card,8px);",
     "color:" + ACCENT + ";background:var(--primary-soft,color-mix(in oklch," + ACCENT + " 20%,transparent));",
     "border:0.5px solid color-mix(in oklch," + ACCENT + " 40%,transparent)}",
-    ".cz-about-logo svg{width:20px;height:20px}",
-    ".cz-about-titles{display:flex;flex-direction:column;gap:3px;min-width:0}",
-    ".cz-about-name{display:flex;align-items:center;gap:8px;font-size:var(--text-base,14px);font-weight:600;color:var(--fg)}",
-    ".cz-about-ver{font-size:11px;font-weight:500;line-height:1;padding:3px 6px;border-radius:999px;",
+    ".kl-about-logo svg{width:20px;height:20px}",
+    ".kl-about-titles{display:flex;flex-direction:column;gap:3px;min-width:0}",
+    ".kl-about-name{display:flex;align-items:center;gap:8px;font-size:var(--text-base,14px);font-weight:600;color:var(--fg)}",
+    ".kl-about-ver{font-size:11px;font-weight:500;line-height:1;padding:3px 6px;border-radius:999px;",
     "color:var(--primary-ink," + ACCENT + ");background:var(--primary-soft,color-mix(in oklch," + ACCENT + " 20%,transparent))}",
-    ".cz-about-desc{font-size:var(--text-sm,13px);color:var(--muted-foreground-2)}",
-    ".cz-about-list{margin:0;border:0.5px solid var(--border-2);border-radius:var(--radius-card,8px);overflow:hidden}",
-    ".cz-about-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px;padding:0 12px;",
+    ".kl-about-desc{font-size:var(--text-sm,13px);color:var(--muted-foreground-2)}",
+    ".kl-about-list{margin:0;border:0.5px solid var(--border-2);border-radius:var(--radius-card,8px);overflow:hidden}",
+    ".kl-about-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px;padding:0 12px;",
     "font-size:var(--text-sm,13px)}",
-    ".cz-about-row+.cz-about-row{border-top:0.5px solid var(--border-1)}",
-    ".cz-about-row dt{color:var(--muted-foreground-1);flex-shrink:0}",
-    ".cz-about-row dd{margin:0;min-width:0;color:var(--fg);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-    ".cz-link{color:var(--primary-ink," + ACCENT + ");text-decoration:none;border-radius:var(--radius-xs,2px)}",
-    ".cz-link:hover{text-decoration:underline;text-underline-offset:2px}",
-    ".cz-link:focus-visible{outline:1.5px solid var(--ring," + ACCENT + ");outline-offset:2px}",
-    ".cz-about-note{margin:0;font-size:var(--text-xs,12px);line-height:1.6;color:var(--muted-foreground-3)}",
-    "@keyframes cz-fade{from{opacity:0}}",
-    "@keyframes cz-fade-out{to{opacity:0}}",
-    "@keyframes cz-pop{from{opacity:0;transform:scale(.96) translateY(6px)}}",
-    "@keyframes cz-pop-out{to{opacity:0;transform:scale(.97)}}",
+    ".kl-about-row+.kl-about-row{border-top:0.5px solid var(--border-1)}",
+    ".kl-about-row dt{color:var(--muted-foreground-1);flex-shrink:0}",
+    ".kl-about-row dd{margin:0;min-width:0;color:var(--fg);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".kl-link{color:var(--primary-ink," + ACCENT + ");text-decoration:none;border-radius:var(--radius-xs,2px)}",
+    ".kl-link:hover{text-decoration:underline;text-underline-offset:2px}",
+    ".kl-link:focus-visible{outline:1.5px solid var(--ring," + ACCENT + ");outline-offset:2px}",
+    ".kl-about-note{margin:0;font-size:var(--text-xs,12px);line-height:1.6;color:var(--muted-foreground-3)}",
+    "@keyframes kl-fade{from{opacity:0}}",
+    "@keyframes kl-fade-out{to{opacity:0}}",
+    "@keyframes kl-pop{from{opacity:0;transform:scale(.96) translateY(6px)}}",
+    "@keyframes kl-pop-out{to{opacity:0;transform:scale(.97)}}",
 
     // 会话页输入框下方那一行是名为 rail 的 CSS 容器；变窄时和 Capy 自己的按钮一样收起文字，只留图标
     // 会话页工具行里的紧凑样式：关闭态去掉边框（和 Capy 的幽灵按钮一致，悬停才有底色），右侧一根细分隔线
-    ".cz-group.cz-rail{gap:2px;position:relative;margin-right:6px;padding-right:7px}",
-    ".cz-group.cz-rail::after{content:'';position:absolute;right:0;top:50%;width:1px;height:14px;transform:translateY(-50%);background:var(--border-2)}",
-    ".cz-rail .cz-toggle{border-color:transparent;padding:0 8px 0 6px}",
-    ".cz-rail .cz-toggle[aria-checked=true]{border-color:transparent}",
+    ".kl-group.kl-rail{gap:2px;position:relative;margin-right:6px;padding-right:7px}",
+    ".kl-group.kl-rail::after{content:'';position:absolute;right:0;top:50%;width:1px;height:14px;transform:translateY(-50%);background:var(--border-2)}",
+    ".kl-rail .kl-toggle{border-color:transparent;padding:0 8px 0 6px}",
+    ".kl-rail .kl-toggle[aria-checked=true]{border-color:transparent}",
 
     // 会话页：输入框外面的上方，水平居中，上下留白；下面可能有聊天内容滚过，所以按钮用不透明的面板底色
-    ".cz-above{display:flex;justify-content:center;align-items:center;padding:8px 0 10px}",
-    ".cz-group.cz-floating{gap:8px}",
-    ".cz-floating .cz-gear{background:var(--panel,var(--bg));border-color:var(--border-2)}",
-    ".cz-floating .cz-gear:hover,.cz-floating .cz-gear[aria-expanded=true]{background:color-mix(in oklab,var(--fg) 8%,var(--panel,var(--bg)))}",
-    ".cz-floating .cz-toggle{background:var(--panel,var(--bg))}",
-    ".cz-floating .cz-toggle:hover{background:color-mix(in oklab,var(--fg) 8%,var(--panel,var(--bg)))}",
-    ".cz-floating .cz-toggle[aria-checked=true]{background:color-mix(in oklch," + ACCENT + " 18%,var(--panel,var(--bg)))}",
-    ".cz-floating .cz-toggle[aria-checked=true]:hover{background:color-mix(in oklch," + ACCENT + " 26%,var(--panel,var(--bg)))}",
+    ".kl-above{display:flex;justify-content:center;align-items:center;padding:8px 0 10px}",
+    ".kl-group.kl-floating{gap:8px}",
+    ".kl-floating .kl-gear{background:var(--panel,var(--bg));border-color:var(--border-2)}",
+    ".kl-floating .kl-gear:hover,.kl-floating .kl-gear[aria-expanded=true]{background:color-mix(in oklab,var(--fg) 8%,var(--panel,var(--bg)))}",
+    ".kl-floating .kl-toggle{background:var(--panel,var(--bg))}",
+    ".kl-floating .kl-toggle:hover{background:color-mix(in oklab,var(--fg) 8%,var(--panel,var(--bg)))}",
+    ".kl-floating .kl-toggle[aria-checked=true]{background:color-mix(in oklch," + ACCENT + " 18%,var(--panel,var(--bg)))}",
+    ".kl-floating .kl-toggle[aria-checked=true]:hover{background:color-mix(in oklch," + ACCENT + " 26%,var(--panel,var(--bg)))}",
 
-    "@container rail (max-width: 30rem){.cz-group .cz-toggle .cz-label{display:none}.cz-group .cz-toggle{padding:0 6px}.cz-group{gap:2px}}",
+    "@container rail (max-width: 30rem){.kl-group .kl-toggle .kl-label{display:none}.kl-group .kl-toggle{padding:0 6px}.kl-group{gap:2px}}",
 
     // 系统开启「减少动态效果」时关闭动画
-    "@media (prefers-reduced-motion: reduce){.cz-group *,.cz-overlay,.cz-dialog{animation:none!important;transition:none!important}}"
+    "@media (prefers-reduced-motion: reduce){.kl-group *,.kl-overlay,.kl-dialog{animation:none!important;transition:none!important}}"
   ].join("\n");
 
   function ensureStyle() {
-    if (document.getElementById("capy-zero-style")) return;
+    if (document.getElementById("capy-kairluo-style")) return;
     var st = document.createElement("style");
-    st.id = "capy-zero-style";
+    st.id = "capy-kairluo-style";
     st.textContent = CSS;
     (document.head || document.documentElement).appendChild(st);
   }
@@ -1593,15 +1593,15 @@
 
   // ---------- 开关按钮 ----------
   function buildToggle() {
-    var b = el("button", "cz-btn cz-toggle", { type: "button", role: "switch", title: "ZERO 开关" });
-    var clip = el("span", "cz-clip");
-    clip.appendChild(el("span", "cz-shine"));
+    var b = el("button", "kl-btn kl-toggle", { type: "button", role: "switch", title: "Kairluo 开关" });
+    var clip = el("span", "kl-clip");
+    clip.appendChild(el("span", "kl-shine"));
     b.appendChild(clip);
-    var bolt = el("span", "cz-bolt");
+    var bolt = el("span", "kl-bolt");
     bolt.style.display = "inline-flex";
     bolt.innerHTML = SVG_BOLT;
     b.appendChild(bolt);
-    var label = el("span", "cz-label");
+    var label = el("span", "kl-label");
     b.appendChild(label);
     b.addEventListener("click", function (ev) {
       ev.preventDefault();
@@ -1613,13 +1613,13 @@
   }
 
   function renderToggle(b, animate) {
-    var label = b.querySelector(".cz-label");
+    var label = b.querySelector(".kl-label");
     var text = enabled ? LABEL_ON : LABEL_OFF;
-    var current = label.querySelector(".cz-text:not(.cz-out)");
+    var current = label.querySelector(".kl-text:not(.kl-out)");
     if (current && current.textContent === text && b.getAttribute("aria-checked") === String(enabled)) return;
 
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var next = el("span", "cz-text");
+    var next = el("span", "kl-text");
     next.textContent = text;
 
     if (!animate || reduce || !b.isConnected) {
@@ -1632,15 +1632,15 @@
     var from = b.getBoundingClientRect().width;
     b.setAttribute("data-dir", enabled ? "up" : "down");
     // 连续快速点击时，先清掉上一轮还没播完的旧文字
-    var stale = label.querySelectorAll(".cz-out");
+    var stale = label.querySelectorAll(".kl-out");
     for (var s = 0; s < stale.length; s++) stale[s].remove();
-    // 当前文字可能还在播放滑入动画，必须去掉 cz-in，否则滑出动画不生效、两段文字会叠在一起
-    var olds = label.querySelectorAll(".cz-text");
+    // 当前文字可能还在播放滑入动画，必须去掉 kl-in，否则滑出动画不生效、两段文字会叠在一起
+    var olds = label.querySelectorAll(".kl-text");
     for (var i = 0; i < olds.length; i++) {
-      olds[i].classList.remove("cz-in");
-      olds[i].classList.add("cz-out");
+      olds[i].classList.remove("kl-in");
+      olds[i].classList.add("kl-out");
     }
-    next.classList.add("cz-in");
+    next.classList.add("kl-in");
     label.appendChild(next);
     b.setAttribute("aria-checked", String(enabled));
     b.style.width = "";
@@ -1651,29 +1651,29 @@
 
     if (enabled) burst(b);
 
-    clearTimeout(b.__czTimer);
-    b.__czTimer = setTimeout(function () {
-      var outs = label.querySelectorAll(".cz-out");
+    clearTimeout(b.__klTimer);
+    b.__klTimer = setTimeout(function () {
+      var outs = label.querySelectorAll(".kl-out");
       for (var j = 0; j < outs.length; j++) outs[j].remove();
-      next.classList.remove("cz-in");
+      next.classList.remove("kl-in");
       b.style.width = "";
-      b.classList.remove("cz-burst");
+      b.classList.remove("kl-burst");
     }, 760);
   }
 
   // 激活动画：流光 + 光晕 + 闪电弹跳 + 火花
   function burst(b) {
-    b.classList.remove("cz-burst");
+    b.classList.remove("kl-burst");
     void b.offsetWidth;
-    b.classList.add("cz-burst");
-    var bolt = b.querySelector(".cz-bolt");
+    b.classList.add("kl-burst");
+    var bolt = b.querySelector(".kl-bolt");
     var cx = bolt.offsetLeft + bolt.offsetWidth / 2 - 1.5;
     var cy = bolt.offsetTop + bolt.offsetHeight / 2 - 1.5;
     var N = 8;
     for (var i = 0; i < N; i++) {
       var a = (Math.PI * 2 * i) / N + (Math.random() - 0.5) * 0.5;
       var d = 10 + Math.random() * 8;
-      var s = el("span", "cz-spark");
+      var s = el("span", "kl-spark");
       s.style.left = cx + "px";
       s.style.top = cy + "px";
       s.style.setProperty("--dx", (Math.cos(a) * d).toFixed(1) + "px");
@@ -1686,7 +1686,7 @@
 
   // ---------- 设置按钮 + 弹窗 ----------
   function buildGear() {
-    var b = el("button", "cz-btn cz-gear", { type: "button", title: "设置", "aria-label": "设置", "aria-haspopup": "dialog", "aria-expanded": "false" });
+    var b = el("button", "kl-btn kl-gear", { type: "button", title: "设置", "aria-label": "设置", "aria-haspopup": "dialog", "aria-expanded": "false" });
     b.innerHTML = SVG_GEAR;
     b.addEventListener("click", function (ev) {
       ev.preventDefault();
@@ -1698,26 +1698,26 @@
 
   // ---------- 「关于」页 ----------
   function link(text, url) {
-    var a = el("a", "cz-link", { href: url, target: "_blank", rel: "noopener noreferrer", title: url });
+    var a = el("a", "kl-link", { href: url, target: "_blank", rel: "noopener noreferrer", title: url });
     a.textContent = text;
     return a;
   }
 
   function buildAbout() {
-    var root = el("div", "cz-about");
+    var root = el("div", "kl-about");
 
     // 头部：图标 + 名称 + 版本
-    var head = el("div", "cz-about-head");
-    var logo = el("div", "cz-about-logo");
+    var head = el("div", "kl-about-head");
+    var logo = el("div", "kl-about-logo");
     logo.innerHTML = SVG_BOLT;
-    var titles = el("div", "cz-about-titles");
-    var name = el("div", "cz-about-name");
+    var titles = el("div", "kl-about-titles");
+    var name = el("div", "kl-about-name");
     name.textContent = ABOUT.name;
-    var ver = el("span", "cz-about-ver");
+    var ver = el("span", "kl-about-ver");
     ver.textContent = "v" + ABOUT.version;
     name.appendChild(ver);
-    var desc = el("div", "cz-about-desc");
-    desc.textContent = "Capy 桌面端简体中文汉化 + ZERO 扩展";
+    var desc = el("div", "kl-about-desc");
+    desc.textContent = "Capy 桌面端简体中文汉化 + Kairluo 扩展";
     titles.appendChild(name);
     titles.appendChild(desc);
     head.appendChild(logo);
@@ -1732,9 +1732,9 @@
       ["问题反馈", link("提交 Issue", ABOUT.issuesUrl)],
       ["开源协议", link(ABOUT.license, ABOUT.licenseUrl)]
     ];
-    var list = el("dl", "cz-about-list");
+    var list = el("dl", "kl-about-list");
     rows.forEach(function (r) {
-      var row = el("div", "cz-about-row");
+      var row = el("div", "kl-about-row");
       var dt = el("dt");
       dt.textContent = r[0];
       var dd = el("dd");
@@ -1745,7 +1745,7 @@
     });
     root.appendChild(list);
 
-    var note = el("p", "cz-about-note");
+    var note = el("p", "kl-about-note");
     note.textContent = "非官方社区补丁，与 Capy / Scrapybara, Inc. 无关。补丁不修改 Capy 的程序代码，也不收集、上传任何数据。";
     root.appendChild(note);
     return root;
@@ -1756,23 +1756,23 @@
   function openDialog(trigger) {
     if (dialogState) return;
     ensureStyle();
-    var overlay = el("div", "cz-overlay", { "data-capy-zh-skip": "" });
-    var dialog = el("div", "cz-dialog", { role: "dialog", "aria-modal": "true", "aria-label": "设置" });
+    var overlay = el("div", "kl-overlay", { "data-capy-zh-skip": "" });
+    var dialog = el("div", "kl-dialog", { role: "dialog", "aria-modal": "true", "aria-label": "设置" });
 
-    var head = el("div", "cz-head");
-    var title = el("div", "cz-title");
+    var head = el("div", "kl-head");
+    var title = el("div", "kl-title");
     title.innerHTML = SVG_GEAR;
     title.appendChild(document.createTextNode("设置"));
-    var close = el("button", "cz-btn cz-close", { type: "button", title: "关闭", "aria-label": "关闭" });
+    var close = el("button", "kl-btn kl-close", { type: "button", title: "关闭", "aria-label": "关闭" });
     close.innerHTML = SVG_X;
     head.appendChild(title);
     head.appendChild(close);
 
-    var body = el("div", "cz-body");
-    var tabs = el("div", "cz-tabs", { role: "tablist", "aria-orientation": "vertical" });
-    var panel = el("div", "cz-panel", { role: "tabpanel" });
+    var body = el("div", "kl-body");
+    var tabs = el("div", "kl-tabs", { role: "tablist", "aria-orientation": "vertical" });
+    var panel = el("div", "kl-panel", { role: "tabpanel" });
     var tabEls = TABS.map(function (name, i) {
-      var t = el("button", "cz-btn cz-tab", { type: "button", role: "tab", id: "cz-tab-" + i, "aria-selected": i === 0 ? "true" : "false", tabindex: i === 0 ? "0" : "-1" });
+      var t = el("button", "kl-btn kl-tab", { type: "button", role: "tab", id: "kl-tab-" + i, "aria-selected": i === 0 ? "true" : "false", tabindex: i === 0 ? "0" : "-1" });
       t.textContent = name;
       t.addEventListener("click", function () { selectTab(i); });
       tabs.appendChild(t);
@@ -1783,7 +1783,7 @@
         t.setAttribute("aria-selected", j === i ? "true" : "false");
         t.setAttribute("tabindex", j === i ? "0" : "-1");
       });
-      panel.setAttribute("aria-labelledby", "cz-tab-" + i);
+      panel.setAttribute("aria-labelledby", "kl-tab-" + i);
       // Tab 1、Tab 2 内容暂时留空；最后一个是「关于」
       if (i === TABS.length - 1) panel.replaceChildren(buildAbout());
       else panel.replaceChildren();
@@ -1816,7 +1816,7 @@
       if (!dialogState) return;
       document.removeEventListener("keydown", onKey, true);
       if (trigger) trigger.setAttribute("aria-expanded", "false");
-      overlay.classList.add("cz-closing");
+      overlay.classList.add("kl-closing");
       setTimeout(function () { overlay.remove(); }, 160);
       dialogState = null;
       if (trigger && trigger.isConnected) trigger.focus();
@@ -1843,7 +1843,7 @@
 
   // 返回：
   //   { scope, after }   插在 after 后面（新建会话页）
-  //   { scope, before }  放进居中容器 .cz-above，容器插在 before 前面（会话页，输入框上方）
+  //   { scope, before }  放进居中容器 .kl-above，容器插在 before 前面（会话页，输入框上方）
   //   { scope, parent }  插到 parent 最前面（退路：工具行右侧）
   function placementFor(anchor) {
     var rail = anchor.closest("[data-slot=composer-rail]");
@@ -1854,13 +1854,13 @@
         if (composer) {
           var outer = composer.closest("[data-chat-composer]");
           var target = outer && e.contains(outer) && outer !== e ? outer : composer;
-          return { scope: e, before: target, kind: "cz-above" };
+          return { scope: e, before: target, kind: "kl-above" };
         }
       }
       var left = anchor.parentElement;
       var right = left && left.nextElementSibling;
       if (right && right.tagName === "DIV" && right.parentElement === rail) {
-        return { scope: rail, parent: right, kind: "cz-rail" };
+        return { scope: rail, parent: right, kind: "kl-rail" };
       }
     }
     return { scope: anchor.parentElement, after: anchor, kind: "" };
@@ -1871,19 +1871,19 @@
     if (p.after) return group.previousElementSibling === p.after;
     if (p.before) {
       var wrap = group.parentElement;
-      return !!wrap && wrap.classList.contains("cz-above") && wrap.nextElementSibling === p.before;
+      return !!wrap && wrap.classList.contains("kl-above") && wrap.nextElementSibling === p.before;
     }
     return group.parentElement === p.parent && p.parent.firstElementChild === group;
   }
 
   function createGroup() {
     ensureStyle();
-    var group = el("span", "cz-group", { "data-capy-zero": "1", "data-capy-zh-skip": "" });
+    var group = el("span", "kl-group", { "data-capy-kairluo": "1", "data-capy-zh-skip": "" });
     group.appendChild(buildGear());
     group.appendChild(buildToggle());
     // 输入框区域按下鼠标时 Capy 可能把焦点拉回编辑器，这里拦住，点按钮不影响输入框
     group.addEventListener("mousedown", function (ev) { ev.stopPropagation(); });
-    group.__czLive = true;
+    group.__klLive = true;
     return group;
   }
 
@@ -1898,16 +1898,16 @@
         var p = placementFor(anchor);
         var group = p.scope.querySelector("[" + ROOT_ATTR + "]");
         // 被复制出来的副本没有事件监听，删掉重建
-        if (group && !group.__czLive) { group.remove(); group = null; }
+        if (group && !group.__klLive) { group.remove(); group = null; }
         if (isPlaced(group, p)) return;
         if (!group) group = createGroup();
-        group.classList.toggle("cz-rail", p.kind === "cz-rail");
-        group.classList.toggle("cz-floating", p.kind === "cz-above");
+        group.classList.toggle("kl-rail", p.kind === "kl-rail");
+        group.classList.toggle("kl-floating", p.kind === "kl-above");
         if (p.after) {
           p.after.after(group);
         } else if (p.before) {
-          var wrap = group.parentElement && group.parentElement.classList.contains("cz-above") ? group.parentElement : null;
-          if (!wrap) wrap = el("div", "cz-above", { "data-capy-zh-skip": "" });
+          var wrap = group.parentElement && group.parentElement.classList.contains("kl-above") ? group.parentElement : null;
+          if (!wrap) wrap = el("div", "kl-above", { "data-capy-zh-skip": "" });
           if (wrap.nextElementSibling !== p.before) p.before.before(wrap);
           if (group.parentElement !== wrap) wrap.appendChild(group);
         } else {
@@ -1916,7 +1916,7 @@
       });
     }
     // 清理已经空了的居中容器（比如切回新建会话页后）
-    var wraps = document.querySelectorAll(".cz-above");
+    var wraps = document.querySelectorAll(".kl-above");
     for (var j = 0; j < wraps.length; j++) {
       if (!wraps[j].querySelector("[" + ROOT_ATTR + "]")) wraps[j].remove();
     }
