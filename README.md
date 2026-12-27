@@ -29,21 +29,25 @@
 
 ### 第一步：下载补丁
 
-**方式一：下载压缩包（推荐）**
+**方式一：从 Releases 下载（推荐）**
 
-1. 打开本仓库页面，点击绿色的 **`<> Code`** 按钮 → **`Download ZIP`**。
-2. 把下载的 `Capy-Chinese-main.zip` 解压到任意位置，例如桌面。路径里有中文也没关系。
+1. 打开 [Releases 页面](https://github.com/Kairluo/Capy-Chinese/releases/latest)，在 **Assets** 里下载 `Capy-Chinese-vX.Y.Z-windows.zip`。
+2. 解压到任意位置，例如桌面。路径里有中文也没关系。
 
-**方式二：用 git 克隆**
+**方式二：下载源码压缩包**
+
+打开本仓库页面，点击绿色的 **`<> Code`** 按钮 → **`Download ZIP`**，解压 `Capy-Chinese-main.zip`。
+
+**方式三：用 git 克隆**
 
 ```bat
 git clone https://github.com/Kairluo/Capy-Chinese.git
 ```
 
-解压后的文件夹里应该有这些文件：
+解压后的文件夹里应该有这些文件（文件夹名随下载方式不同）：
 
 ```
-Capy-Chinese-main\
+Capy-Chinese-v1.1.0\
 ├─ 一键汉化.bat
 ├─ 取消汉化.bat
 └─ files\
